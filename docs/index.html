@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>au-health-ndis-ai-privacy: Australian NDIS &amp; Healthcare AI Privacy Checker (APP 3 / APP 8 / APP 1.7 / TGA SaMD)</title>
+<meta name="description" content="Zero-dependency MIT CLI and ES module for Australian NDIS and Healthcare AI Privacy Act 1988 (APP 3, APP 8, APP 1.7-1.9 ADM) and TGA SaMD boundary screening, Medicare/IHI/NDIS PII redaction, and the December 2026 58-policy Australian benchmark.">
+<link rel="canonical" href="https://jeremy665.github.io/au-health-ndis-ai-privacy/">
+<style>
+  :root{--bg:#F7F5F0;--card:#FFF;--ink:#131615;--muted:#4B524F;--accent:#0F4C3A;--warn:#B44C1E;--danger:#9E1B1B;--line:#DDD7CA}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,sans-serif}
+  .wrap{max-width:960px;margin:0 auto;padding:40px 22px 68px}
+  .kicker{font:600 12px/1.2 ui-monospace,monospace;letter-spacing:.08em;color:var(--accent);text-transform:uppercase;margin:0 0 10px}
+  h1{margin:0 0 14px;font-size:32px;line-height:1.15;letter-spacing:-0.02em}
+  .lead{margin:0 0 24px;color:var(--muted);font-size:17px;max-width:76ch}
+  .card{background:var(--card);border:1.5px solid var(--ink);border-radius:6px;padding:22px 24px;margin-bottom:20px}
+  h2{margin:0 0 12px;font-size:20px}
+  pre{background:#181C1A;color:#F3F5F4;padding:14px 16px;border-radius:6px;overflow:auto;font:13.5px/1.5 ui-monospace,monospace;white-space:pre-wrap}
+  a{color:var(--accent);font-weight:600}
+  ul{margin:0;padding-left:20px;display:grid;gap:8px}
+  table{width:100%;border-collapse:collapse;font-size:13.5px}
+  th,td{text-align:left;padding:8px 8px;border-bottom:1px solid var(--line)}
+  th{font:600 11.5px/1.3 ui-monospace,monospace;text-transform:uppercase;color:var(--muted)}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin-bottom:14px}
+  label{display:block;font:600 12px/1.3 ui-monospace,monospace;color:var(--muted);margin-bottom:4px}
+  input,select,textarea{width:100%;padding:9px 10px;border:1.5px solid var(--line);border-radius:4px;font:14px/1.35 system-ui,sans-serif;background:#FFF}
+  .checks{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:8px;margin:10px 0 14px}
+  .checks label{display:flex;align-items:flex-start;gap:8px;font:13.5px/1.4 system-ui,sans-serif;color:var(--ink);margin:0;cursor:pointer}
+  .checks input{width:auto;margin-top:3px}
+  .out{background:#F2EFE8;border-left:4px solid var(--accent);padding:12px 14px;border-radius:4px;font:14px/1.5 ui-monospace,monospace;margin-bottom:12px}
+  .out.high{border-left-color:var(--warn);background:#FDF3EE}
+  .out.block{border-left-color:var(--danger);background:#FCECEC}
+  .draft{background:#FAF9F6;border:1px solid var(--line);padding:12px 14px;border-radius:4px;font:13px/1.5 ui-monospace,monospace;white-space:pre-wrap}
+  .tbl-wrap{overflow-x:auto}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <p class="kicker">MIT OPEN SOURCE · ZERO RUNTIME DEPENDENCIES · PRIVACY ACT 1988 &amp; TGA SaMD</p>
+  <h1>au-health-ndis-ai-privacy</h1>
+  <p class="lead">Zero-dependency CLI and ES module for deterministic Australian NDIS and Healthcare AI privacy boundary screening across <strong>APP 3</strong>, <strong>APP 8</strong>, <strong>APP 1.7 to 1.9 ADM</strong>, <strong>APP 11</strong>, and <strong>TGA SaMD / AHPRA</strong> guardrails, plus pre-inference Medicare / IHI / NDIS PII redaction and the 58-policy December 2026 benchmark published at <a href="https://theaiconsultancy.com.au/ndis-healthcare-ai-privacy-benchmark-australia/" target="_blank" rel="noopener noreferrer">theaiconsultancy.com.au</a>.</p>
+
+  <section class="card">
+    <h2>Live browser quick checker: AU APP 3 / APP 8 / APP 1.7 &amp; TGA SaMD boundary</h2>
+    <div class="grid">
+      <div>
+        <label for="setting">Organisation Setting</label>
+        <select id="setting">
+          <option value="allied_health">Allied Health Clinic (Physio / OT / Speech / Psych)</option>
+          <option value="ndis_provider">Multi-Site NDIS Provider / Plan Manager</option>
+          <option value="gp_telehealth">GP / Specialist / Telehealth Practice</option>
+          <option value="diagnostics">Radiology / Pathology / Diagnostics Network</option>
+          <option value="acute_clinical">Hospital / Urgent Clinical Triage Desk</option>
+        </select>
+      </div>
+      <div>
+        <label for="software">Practice Software</label>
+        <select id="software">
+          <option value="cliniko">Cliniko</option>
+          <option value="halaxy">Halaxy</option>
+          <option value="best_practice">Best Practice (Bp)</option>
+          <option value="shiftcare_brevity">ShiftCare / Brevity / Lookout</option>
+          <option value="zanda_coreplus">Zanda (Power Diary) / coreplus</option>
+        </select>
+      </div>
+      <div>
+        <label for="workflow">Target AI Workflow</label>
+        <select id="workflow">
+          <option value="referral_triage">Referral Inbox Triage &amp; Intake Extraction</option>
+          <option value="ndis_proda">NDIS Plan &amp; PRODA Claim Check</option>
+          <option value="ambient_scribe">Ambient AI Scribe / Clinical Notes</option>
+          <option value="recall_roster">Patient Recall &amp; Roster Admin</option>
+          <option value="autonomous_clinical">Autonomous Clinical Triage [Red-Line Test]</option>
+        </select>
+      </div>
+      <div>
+        <label for="dataClass">Data Sensitivity</label>
+        <select id="dataClass">
+          <option value="clinical_notes">Clinical Notes, Diagnoses or Referral Letters</option>
+          <option value="medicare_ihi_ndis">Medicare / IHI / NDIS # + Full Patient Identity</option>
+          <option value="deidentified_admin">De-Identified Admin &amp; Roster Metadata Only</option>
+        </select>
+      </div>
+      <div>
+        <label for="vendor">AI Vendor Posture</label>
+        <select id="vendor">
+          <option value="au_region_zdr">AU-Region Zero-Retention Cloud (Sydney / Melbourne)</option>
+          <option value="commercial_zdr_offshore">Commercial ZDR Offshore API (US / EU)</option>
+          <option value="consumer_chat">Consumer Chat [Red-Line]</option>
+        </select>
+      </div>
+    </div>
+    <div class="checks" id="controls">
+      <label><input type="checkbox" id="c-app3" checked> APP 3 express patient/participant consent &amp; collection notice</label>
+      <label><input type="checkbox" id="c-pii" checked> Automated Medicare, IHI, NDIS # &amp; name redaction</label>
+      <label><input type="checkbox" id="c-app8" checked> APP 8 cross-border check &amp; written zero-training DPA</label>
+      <label><input type="checkbox" id="c-adm" checked> APP 1.7-1.9 ADM privacy policy check &amp; AI register</label>
+      <label><input type="checkbox" id="c-signoff" checked> Named clinician or NDIS coordinator sign-off gate</label>
+    </div>
+    <div id="verdict-out" class="out">SAFE ADMIN PILOT WITH GUARDRAILS</div>
+    <div id="detail-out" class="draft"></div>
+    <p style="margin:12px 0 0;font-size:14px;color:var(--muted)">For full acceptable-use policy templates, 7-control CSV registers, and all 58 audited organisations, open <a href="https://theaiconsultancy.com.au/ndis-healthcare-ai-privacy-benchmark-australia/" target="_blank" rel="noopener noreferrer">the full Australian NDIS &amp; Healthcare AI Privacy Benchmark</a>.</p>
+  </section>
+
+  <section class="card">
+    <h2>Live Medicare, IHI &amp; NDIS pre-inference PII redactor</h2>
+    <label for="pii-sample">Test referral snippet (runs 100% locally in your browser)</label>
+    <textarea id="pii-sample" rows="2">Referral received for Medicare 2123 45670 1/2, IHI 8003601234567890, NDIS participant 430123456 (callback 0412 345 678).</textarea>
+    <div id="pii-out" class="draft" style="margin-top:10px"></div>
+  </section>
+
+  <section class="card">
+    <h2>Run immediately with npx</h2>
+    <pre>npx au-health-ndis-ai-privacy --preset allied_cliniko
+npx au-health-ndis-ai-privacy --preset ndis_shiftcare --policy &gt; health-ai-policy.txt
+npx au-health-ndis-ai-privacy --preset gp_bp_halaxy --csv &gt; health-ai-controls.csv
+npx au-health-ndis-ai-privacy --redact "Medicare 2123 45670 1, IHI 8003601234567890, NDIS 430123456"
+npx au-health-ndis-ai-privacy --study --json</pre>
+    <p>CLI exits with status code <code>2</code> on a <strong>RED-LINE BLOCK</strong> (TGA SaMD autonomous clinical triage or consumer chat with identifiable health/NDIS records), making it drop-in ready for CI governance gates.</p>
+  </section>
+
+  <section class="card">
+    <h2>14 December 2026 Australian Healthcare &amp; NDIS Policy Study (58 readable policies)</h2>
+    <div class="tbl-wrap">
+      <table>
+        <thead>
+          <tr><th>Segment</th><th>Readable</th><th>Privacy Act</th><th>APP 8</th><th>AI / ADM</th><th>ADM Clause</th><th>APP 1.7 Cite</th><th>Zero-Train</th><th>AU Hosting</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>AU Health &amp; NDIS Software Platforms</td><td>17</td><td>100%</td><td>88%</td><td>82%</td><td>59%</td><td>0%</td><td>41%</td><td>47%</td></tr>
+          <tr><td>NDIS Providers &amp; Allied Health</td><td>18</td><td>94%</td><td>78%</td><td>61%</td><td>22%</td><td>0%</td><td>0%</td><td>17%</td></tr>
+          <tr><td>Hospitals, Diagnostics &amp; Clinic Groups</td><td>12</td><td>100%</td><td>83%</td><td>67%</td><td>67%</td><td>0%</td><td>0%</td><td>8%</td></tr>
+          <tr><td>Telehealth, Pharmacy &amp; Health Funds</td><td>11</td><td>100%</td><td>91%</td><td>82%</td><td>64%</td><td>0%</td><td>0%</td><td>9%</td></tr>
+          <tr><td><strong>Combined Sample (75 checked)</strong></td><td><strong>58</strong></td><td><strong>98%</strong></td><td><strong>84%</strong></td><td><strong>72%</strong></td><td><strong>50%</strong></td><td><strong>0%</strong></td><td><strong>12%</strong></td><td><strong>22%</strong></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Links and Mirrors</h2>
+    <ul>
+      <li>Full interactive benchmark &amp; 14 Dec 2026 58-policy study: <a href="https://theaiconsultancy.com.au/ndis-healthcare-ai-privacy-benchmark-australia/" target="_blank" rel="noopener noreferrer">Australian NDIS &amp; Healthcare AI Privacy Benchmark</a></li>
+      <li>Healthcare, Supply Chain &amp; HR AI Operations Playbook: <a href="https://theaiconsultancy.com.au/ai-for-healthcare-supply-chain-hr-australia/" target="_blank" rel="noopener noreferrer">AI for Healthcare, Supply Chain &amp; HR Australia</a></li>
+      <li>Australian AI Governance &amp; Privacy Act Architecture: <a href="https://theaiconsultancy.com.au/ai-governance-australia/" target="_blank" rel="noopener noreferrer">AI Governance Australia (Privacy Act, ZDR &amp; Human Review)</a></li>
+      <li>Publisher &amp; Australian AI Consultancy hub: <a href="https://theaiconsultancy.com.au/" target="_blank" rel="noopener noreferrer">theaiconsultancy.com.au</a></li>
+      <li>npm package &amp; CDN mirrors: <a href="https://www.npmjs.com/package/au-health-ndis-ai-privacy" target="_blank" rel="noopener noreferrer">npmjs.com/package/au-health-ndis-ai-privacy</a> | <a href="https://www.jsdelivr.com/package/npm/au-health-ndis-ai-privacy" target="_blank" rel="noopener noreferrer">jsDelivr</a> | <a href="https://unpkg.com/au-health-ndis-ai-privacy/" target="_blank" rel="noopener noreferrer">unpkg</a> | <a href="https://security.snyk.io/package/npm/au-health-ndis-ai-privacy" target="_blank" rel="noopener noreferrer">Snyk</a> | <a href="https://deps.dev/npm/au-health-ndis-ai-privacy" target="_blank" rel="noopener noreferrer">deps.dev</a></li>
+      <li>GitHub repository &amp; companion open-source releases: <a href="https://github.com/jeremy665/au-health-ndis-ai-privacy" target="_blank" rel="noopener noreferrer">github.com/jeremy665/au-health-ndis-ai-privacy</a> | <a href="https://jeremy665.github.io/au-app-adm-checker/" target="_blank" rel="noopener noreferrer">au-app-adm-checker</a> | <a href="https://jeremy665.github.io/au-ai-agency-tco/" target="_blank" rel="noopener noreferrer">au-ai-agency-tco</a> | <a href="https://jeremy665.github.io/au-gst-invoice-validator/" target="_blank" rel="noopener noreferrer">au-gst-invoice-validator</a> | <a href="https://jeremy665.github.io/au-smb-ai-automation-benchmark-2026/" target="_blank" rel="noopener noreferrer">AU SMB AI Benchmark 2026</a></li>
+    </ul>
+  </section>
+</main>
+<script>
+(function(){
+  var el=function(id){return document.getElementById(id);};
+  function runCheck(){
+    var setting=el('setting').value;
+    var software=el('software').value;
+    var workflow=el('workflow').value;
+    var dataClass=el('dataClass').value;
+    var vendor=el('vendor').value;
+    var c={
+      app3:el('c-app3').checked,
+      pii:el('c-pii').checked,
+      app8:el('c-app8').checked,
+      adm:el('c-adm').checked,
+      signoff:el('c-signoff').checked
+    };
+    var passed=(c.app3?1:0)+(c.pii?1:0)+(c.app8?1:0)+(c.adm?1:0)+(c.signoff?1:0);
+    var isClinicalRedLine=workflow==='autonomous_clinical';
+    var isOffshore=vendor!=='au_region_zdr';
+    var isChatRedLine=vendor==='consumer_chat' && dataClass!=='deidentified_admin';
+    var needsApp3=dataClass!=='deidentified_admin';
+    var needsPii=dataClass==='medicare_ihi_ndis' || (dataClass==='clinical_notes' && isOffshore);
+    var needsApp8=isOffshore && dataClass!=='deidentified_admin';
+    var needsAdm=(workflow==='referral_triage'||workflow==='ndis_proda'||workflow==='autonomous_clinical') && dataClass!=='deidentified_admin';
+    var isScribe=workflow==='ambient_scribe';
+    var gaps=[];
+    if(isClinicalRedLine) gaps.push('TGA SaMD & AHPRA red line: autonomous clinical triage/diagnosis is blocked without ARTG conformity and clinician control.');
+    if(isChatRedLine) gaps.push('OAIC / APP 3, 6, 8, 11 red line: never paste patient or NDIS records into consumer browser AI chat.');
+    if(!c.signoff) gaps.push('Missing named Australian clinician or NDIS coordinator approval gate before practice-software write.');
+    if(needsApp3 && !c.app3) gaps.push('Missing APP 3 express patient/participant consent & collection notice (s 6D(4)(b) applies regardless of A$3M turnover).');
+    if(needsPii && !c.pii) gaps.push('Missing automated pre-inference redaction of Medicare, IHI, and NDIS participant identifiers.');
+    if(needsApp8 && !c.app8) gaps.push('Offshore AI API requires APP 8 country disclosure and written zero-data-retention / zero-training contract.');
+    if(needsAdm && !c.adm) gaps.push('Verify APP 1.7-1.9 ADM privacy policy disclosure (in force from 10 December 2026) and internal AI register.');
+    if(isScribe && passed<5) gaps.push('Ambient clinical AI scribes require all 5 controls including 0-day audio retention and clinician sign-off.');
+
+    var severity='safe', verdict='SAFE ADMIN PILOT WITH GUARDRAILS';
+    if(isClinicalRedLine || isChatRedLine){severity='block'; verdict='RED-LINE BLOCK';}
+    else if(gaps.length>0 || passed<4){severity='high'; verdict='HIGH RISK - FIX CONTROLS FIRST';}
+
+    var triggers=[];
+    if(needsApp3) triggers.push('Privacy Act 1988 APP 3 & s 6D(4)(b) (sensitive health info; no A$3M exemption)');
+    if(isOffshore) triggers.push('Privacy Act 1988 APP 8 (offshore disclosure + written ZDR contract)');
+    triggers.push('Privacy Act 1988 APP 11.3 & NDB Scheme (security, encryption, RBAC, zero training)');
+    if(needsAdm || isClinicalRedLine) triggers.push('Privacy Act 1988 APP 1.7-1.9 ADM Disclosure (commenced 10 Dec 2026)');
+    if(setting==='ndis_provider'||workflow==='ndis_proda'||software==='shiftcare_brevity') triggers.push('NDIS Practice Standards & NDIS Code of Conduct');
+    if(isClinicalRedLine||isScribe||setting==='acute_clinical') triggers.push('TGA Software as a Medical Device (SaMD) & AHPRA clinical boundary');
+    if(needsApp3) triggers.push('State Health Privacy Acts (NSW HRIPA / VIC HRA / QLD IP Act)');
+
+    var out=el('verdict-out');
+    out.className='out'+(severity==='block'?' block':severity==='high'?' high':'');
+    out.textContent='['+verdict+'] Controls confirmed: '+passed+'/5 | Critical gaps: '+gaps.length;
+    el('detail-out').textContent='Triggered Statutory & Regulatory Obligations:\n- '+triggers.join('\n- ')+'\n\n'+(gaps.length?'Gaps To Close Before Go-Live:\n- '+gaps.join('\n- '):'Ready for a bounded 50-record de-identified staging pilot with named human sign-off.')+'\n\nOperational engineering helper only, not legal or clinical advice.';
+  }
+  function runRedact(){
+    var txt=el('pii-sample').value||'';
+    var ihi=0,med=0,ndis=0;
+    var r=txt.replace(/\b800360(?:\s?\d{4}\s?\d{4}\s?\d{2}|\d{10})\b/g,function(){ihi++;return '[IHI_REDACTED]';})
+      .replace(/\b[2-6]\d{3}\s?\d{5}\s?\d(?:\s?\/\s?\d)?\b/g,function(){med++;return '[MEDICARE_REDACTED]';})
+      .replace(/\b43\d(?:\s?\d{3}\s?\d{3}|\d{6})\b/g,function(){ndis++;return '[NDIS_ID_REDACTED]';});
+    el('pii-out').textContent='Redacted ('+(ihi+med+ndis)+' masked: '+med+' Medicare, '+ihi+' IHI, '+ndis+' NDIS):\n'+r;
+  }
+  ['setting','software','workflow','dataClass','vendor','c-app3','c-pii','c-app8','c-adm','c-signoff'].forEach(function(id){
+    el(id).addEventListener('change',runCheck);
+  });
+  el('pii-sample').addEventListener('input',runRedact);
+  runCheck();
+  runRedact();
+})();
+</script>
+</body>
+</html>

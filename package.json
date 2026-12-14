@@ -1,0 +1,57 @@
+{
+  "name": "au-health-ndis-ai-privacy",
+  "version": "1.0.0",
+  "description": "Zero-dependency MIT CLI and ES module for Australian NDIS & Healthcare AI Privacy Act 1988 (APP 3, APP 8, APP 1.7-1.9 ADM) and TGA SaMD boundary screening, Medicare/IHI/NDIS PII redaction, acceptable-use policy drafting, CSV control registers, and the December 2026 58-policy Australian healthcare benchmark.",
+  "type": "module",
+  "main": "./src/index.js",
+  "types": "./types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./types/index.d.ts",
+      "import": "./src/index.js"
+    }
+  },
+  "bin": {
+    "au-health-ndis-ai-privacy": "./bin/cli.js"
+  },
+  "files": [
+    "bin/",
+    "src/",
+    "types/",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.js"
+  },
+  "keywords": [
+    "australia",
+    "healthcare-ai",
+    "ndis",
+    "privacy-act",
+    "app-3",
+    "app-8",
+    "app-1-7",
+    "oaic",
+    "tga-samd",
+    "ahpra",
+    "pii-redaction",
+    "medicare",
+    "clinical-governance",
+    "ai-governance",
+    "cli"
+  ],
+  "author": "The AI Consultancy Australia <https://theaiconsultancy.com.au/>",
+  "license": "MIT",
+  "homepage": "https://theaiconsultancy.com.au/ndis-healthcare-ai-privacy-benchmark-australia/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/jeremy665/au-health-ndis-ai-privacy.git"
+  },
+  "bugs": {
+    "url": "https://github.com/jeremy665/au-health-ndis-ai-privacy/issues"
+  }
+}
